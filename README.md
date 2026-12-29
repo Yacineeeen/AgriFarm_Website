@@ -30,7 +30,7 @@ PHP 8.1 · Symfony 6.4 · Doctrine ORM · Twig · MySQL · Python (scikit-learn,
 ```bash
 composer install
 npm install
-cp .env .env.local          # then set DATABASE_URL, MAILER_DSN, STRIPE_* and HUGGING_FACE_API_KEY
+# create .env with APP_SECRET, DATABASE_URL, MAILER_DSN, STRIPE_* and HUGGING_FACE_API_KEY
 php bin/console doctrine:database:create
 php bin/console doctrine:migrations:migrate
 symfony server:start        # or: php -S localhost:8000 -t public
