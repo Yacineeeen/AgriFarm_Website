@@ -1,8 +1,8 @@
 <div align="center">
 
-# AgriFarm Web — Farm Management Platform with Predictive Maintenance
+# AgriFarm Web — Farm Management Platform with Machine Learning
 
-Symfony web platform for managing a farm end to end: crops and studies, livestock, sales and orders, machinery maintenance, subscriptions and billing. It includes a machine-learning model that predicts equipment failures from operating data.
+Symfony web platform for managing a farm end to end: crops and studies, livestock, sales and orders, machinery maintenance, subscriptions and billing. It includes a machine-learning model that predicts maintenance status from machine operating data.
 
 <img src="https://img.shields.io/badge/ESPRIT-Team_project-14B8A6?style=flat-square" alt="ESPRIT · Team project"> <img src="https://img.shields.io/badge/Symfony-0B2233?style=flat-square&logo=symfony&logoColor=5EEAD4" alt="Symfony"> <img src="https://img.shields.io/badge/PHP-0B2233?style=flat-square&logo=php&logoColor=5EEAD4" alt="PHP"> <img src="https://img.shields.io/badge/MySQL-0B2233?style=flat-square&logo=mysql&logoColor=5EEAD4" alt="MySQL"> <img src="https://img.shields.io/badge/scikit--learn-0B2233?style=flat-square&logo=scikitlearn&logoColor=5EEAD4" alt="scikit-learn"> <img src="https://img.shields.io/badge/Flask-0B2233?style=flat-square&logo=flask&logoColor=5EEAD4" alt="Flask"> <img src="https://img.shields.io/badge/Stripe-0B2233?style=flat-square&logo=stripe&logoColor=5EEAD4" alt="Stripe">
 
@@ -14,11 +14,22 @@ Symfony web platform for managing a farm end to end: crops and studies, livestoc
 
 ## 🎬 Demo
 
-> 📸 Screenshots and a demo video are on the way.
+Interface mockups:
 
-<!-- ✏️ TO ADD from "Projects Github": 2–3 screenshots (docs/screenshots/), demo video or live link -->
+| Front office | Back office |
+|---|---|
+| <img src="docs/screenshots/front-office.jpg" alt="Front office"> | <img src="docs/screenshots/back-office.jpg" alt="Back office"> |
 
-> ESPRIT team project. ✏️ **To fill in:** the year, your role and the modules you built.
+<details>
+<summary><b>Class diagram</b></summary>
+
+<br>
+
+<img src="docs/screenshots/class-diagram.jpg" width="100%" alt="Class diagram">
+
+</details>
+
+ESPRIT team project.
 
 ## Features
 
@@ -33,7 +44,7 @@ Symfony web platform for managing a farm end to end: crops and studies, livestoc
 
 | Component | What it does | Files |
 |---|---|---|
-| Predictive maintenance | Random Forest classifier that predicts a machine's status from cost, temperature, humidity, fuel and energy use, served by a small Flask API | `train_model.py`, `app.py`, `maintenance_data.csv` |
+| Maintenance status | Random Forest classifier that predicts whether a maintenance job is pending or completed from cost, temperature, humidity, fuel and energy use, served by a small Flask API | `train_model.py`, `app.py`, `maintenance_data.csv` |
 | Yield estimate | Script that estimates crop yield from planting density, water needs and cost, and charts it | `analyse_rendement.py` |
 | Text generation | Calls a Hugging Face hosted model from the AI controller | `src/Controller/aiController.php` |
 
@@ -51,13 +62,13 @@ php bin/console doctrine:database:create
 php bin/console doctrine:migrations:migrate
 symfony server:start        # or: php -S localhost:8000 -t public
 
-# predictive maintenance API
+# maintenance status API
 pip install flask pandas scikit-learn joblib
 python train_model.py       # trains and saves maintenance_model.pkl
 python app.py               # POST /predict
 ```
 
-> ✏️ **To fill in:** 2–3 screenshots and the model's test accuracy (`train_model.py` prints it).
+**Model accuracy:** about 0.93 on a 40-row test split (one run, 200-row dataset). With so little data, treat it as a proof of concept.
 
 ## Related
 
