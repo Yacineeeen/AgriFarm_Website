@@ -6,7 +6,7 @@ Symfony web platform for managing a farm end to end: crops and studies, livestoc
 
 <img src="https://img.shields.io/badge/ESPRIT-Team_project-14B8A6?style=flat-square" alt="ESPRIT · Team project"> <img src="https://img.shields.io/badge/Symfony-0B2233?style=flat-square&logo=symfony&logoColor=5EEAD4" alt="Symfony"> <img src="https://img.shields.io/badge/PHP-0B2233?style=flat-square&logo=php&logoColor=5EEAD4" alt="PHP"> <img src="https://img.shields.io/badge/MySQL-0B2233?style=flat-square&logo=mysql&logoColor=5EEAD4" alt="MySQL"> <img src="https://img.shields.io/badge/scikit--learn-0B2233?style=flat-square&logo=scikitlearn&logoColor=5EEAD4" alt="scikit-learn"> <img src="https://img.shields.io/badge/Flask-0B2233?style=flat-square&logo=flask&logoColor=5EEAD4" alt="Flask"> <img src="https://img.shields.io/badge/Stripe-0B2233?style=flat-square&logo=stripe&logoColor=5EEAD4" alt="Stripe">
 
-[Demo](#-demo) · [Features](#features) · [AI components](#ai-components) · [Tech stack](#tech-stack) · [Run it locally](#run-it-locally)
+[Demo](#-demo) · [My part](#my-part-crop-studies) · [Features](#features) · [AI components](#ai-components) · [Tech stack](#tech-stack) · [Run it locally](#run-it-locally)
 
 </div>
 
@@ -14,7 +14,9 @@ Symfony web platform for managing a farm end to end: crops and studies, livestoc
 
 ## 🎬 Demo
 
-Interface mockups:
+<img src="docs/screenshots/demo.gif" width="100%" alt="AgriFarm web demo">
+
+Back office, public site and subscription flow. Interface mockups:
 
 | Front office | Back office |
 |---|---|
@@ -30,6 +32,15 @@ Interface mockups:
 </details>
 
 ESPRIT team project.
+
+## My part: crop studies
+
+I built the studies module (*gestion des études*), which links a farmer's crop to an agricultural expert.
+
+- **Studies** — each study records climate, soil type, irrigation, fertilisation, rainfall, labour, price and yield
+- **Expert assignment** — when a study is created, its expert is marked unavailable and notified by email
+- **Two views** — farmers see only their own studies; the back office sees them all
+- **Search and export** — filter by climate or expert, and download a study as a PDF
 
 ## Features
 
